@@ -34,6 +34,7 @@ The baseline working rules set at project start are stated in
 | D-013 | 2026-12-23 | Commits in this repository use the GitHub no-reply address, set in the local Git configuration of the repository. |
 | D-015 | 2026-12-23 | `feature/*` branches are merged into `develop` locally with `--no-ff`; `develop` is then pushed. |
 | D-023 | 2026-12-23 | The first feature branch is `feature/project-skeleton`. It contains the updated decision log and working rules, `LICENSE`, `pyproject.toml`, `src/rtosmsg/__init__.py`, `requirements-dev.txt` and a first test. |
+| D-027 | 2026-12-23 | `feature/project-skeleton` also includes the README and the command that runs the tests; it is merged only after both are done. This extends D-023. |
 
 ## License
 
@@ -79,6 +80,7 @@ The baseline working rules set at project start are stated in
 - Whether `feature/*` branches are pushed to GitHub
 - How compatibility with Python 3.11 is verified
 - Single command to reinstall the package and run the tests
+- README content
 - Test coverage
 - Linter and formatter
 - Type checking
