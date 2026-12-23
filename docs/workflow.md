@@ -45,8 +45,18 @@ in [decisions.md](decisions.md).
 ## Commits
 
 - Small commits, one per topic.
-- Messages in English: a short title in the imperative mood ("Add enum type") and,
-  when needed, a few lines of explanation.
+- Messages in English: a short title in the Conventional Commits form, imperative, in
+  lower case and without a final period (`feat: add enum type`) and, when needed, a few
+  lines of explanation.
+- Types, always without scope:
+  - `feat`: new feature for the user;
+  - `fix`: bug fix for the user;
+  - `docs`: documentation;
+  - `test`: tests;
+  - `refactor`: code change with no effect for the user;
+  - `chore`: anything else (CI, dependencies, configuration, releases).
+- An incompatible change has `!` after the type (`feat!: change config format`).
+- Merge commits keep the default message of Git.
 - The only author is the committer. Commits, merges, pull requests and documents
   carry no `Co-Authored-By` trailers and no tool-generated signatures or credits.
 
