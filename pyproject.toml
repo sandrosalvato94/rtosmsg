@@ -21,3 +21,29 @@ addopts = "--cov --cov-report=term-missing"
 [tool.coverage.run]
 branch = true
 source_pkgs = ["rtosmsg"]
+
+[tool.git-cliff.changelog]
+header = "# Changelog\n"
+body = """
+
+## {% if version %}{{ version | trim_start_matches(pat="v") }} - \
+{{ timestamp | date(format="%Y-%m-%d") }}{% else %}Unreleased{% endif %}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group }}
+
+{% for commit in commits -%}
+- {% if commit.breaking %}**Breaking:** {% endif %}{{ commit.message | upper_first }}
+{% endfor -%}
+{% endfor -%}
+"""
+trim = true
+
+[tool.git-cliff.git]
+conventional_commits = true
+filter_unconventional = true
+commit_parsers = [
+    { message = "^[a-z]+!:", group = "Changed" },
+    { message = "^feat:", group = "Added" },
+    { message = "^fix:", group = "Fixed" },
+    { message = ".*", skip = true },
+]

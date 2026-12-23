@@ -52,6 +52,8 @@ The baseline working rules set at project start are stated in
 |-------|------------|----------|
 | D-018 | 2026-12-23 | Versions follow SemVer. The version is written by hand in `pyproject.toml` only and updated in the `release/*` branch; the code reads it at runtime with `importlib.metadata`. |
 | D-019 | 2026-12-23 | Between releases `develop` declares the next version with a `.dev0` suffix, starting from `0.1.0.dev0`. The `release/*` branch removes the suffix; after the release `develop` moves to the following version with `.dev0`. |
+| D-040 | 2026-12-23 | The changelog is generated from the commit messages. |
+| D-043 | 2026-12-23 | The changelog is generated with git-cliff, configured in `pyproject.toml`. `CHANGELOG.md` is versioned, generated in the `release/*` branch and reviewed before the commit. It lists only `feat`, `fix` and incompatible changes. |
 
 ## Python environment
 
@@ -103,5 +105,4 @@ The baseline working rules set at project start are stated in
 
 ## Open
 
-- Changelog
 - Package release
