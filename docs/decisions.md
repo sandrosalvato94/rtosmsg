@@ -36,6 +36,8 @@ The baseline working rules set at project start are stated in
 | D-015 | 2026-12-23 | `feature/*` branches are merged into `develop` locally with `--no-ff`; `develop` is then pushed. |
 | D-023 | 2026-12-23 | The first feature branch is `feature/project-skeleton`. It contains the updated decision log and working rules, `LICENSE`, `pyproject.toml`, `src/rtosmsg/__init__.py`, `requirements-dev.txt` and a first test. |
 | D-027 | 2026-12-23 | `feature/project-skeleton` also includes the README and the command that runs the tests; it is merged only after both are done. This extends D-023. |
+| D-041 | 2026-12-23 | Commit titles follow Conventional Commits (`feat: add enum type`). This replaces the title form of the initial working rules and applies from this decision on; the published history is not rewritten. |
+| D-042 | 2026-12-23 | The commit types are `feat`, `fix`, `docs`, `test`, `refactor` and `chore`, without scope; `!` marks an incompatible change. Merge commits keep the default message of Git. |
 
 ## License
 
@@ -50,6 +52,8 @@ The baseline working rules set at project start are stated in
 |-------|------------|----------|
 | D-018 | 2026-12-23 | Versions follow SemVer. The version is written by hand in `pyproject.toml` only and updated in the `release/*` branch; the code reads it at runtime with `importlib.metadata`. |
 | D-019 | 2026-12-23 | Between releases `develop` declares the next version with a `.dev0` suffix, starting from `0.1.0.dev0`. The `release/*` branch removes the suffix; after the release `develop` moves to the following version with `.dev0`. |
+| D-040 | 2026-12-23 | The changelog is generated from the commit messages. |
+| D-043 | 2026-12-23 | The changelog is generated with git-cliff, configured in `pyproject.toml`. `CHANGELOG.md` is versioned, generated in the `release/*` branch and reviewed before the commit. It lists only `feat`, `fix` and incompatible changes. |
 
 ## Python environment
 
@@ -101,5 +105,4 @@ The baseline working rules set at project start are stated in
 
 ## Open
 
-- Changelog
 - Package release
