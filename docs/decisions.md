@@ -21,6 +21,7 @@ The baseline working rules set at project start are stated in
 | ID    | Date       | Decision |
 |-------|------------|----------|
 | D-002 | 2026-12-23 | The project is named `rtosmsg`. The same name is used for the repository, the distribution and the import package (`src/rtosmsg/`). |
+| D-024 | 2026-12-23 | The project description, used in `pyproject.toml` and on GitHub, is `C code generator for messages exchanged through FreeRTOS queues`. |
 
 ## Git
 
@@ -55,6 +56,8 @@ The baseline working rules set at project start are stated in
 | D-020 | 2026-12-23 | Tests run against a regular installation (`pip install .`), never an editable one. |
 | D-021 | 2026-12-23 | Development dependencies are declared in `requirements-dev.txt`. |
 | D-022 | 2026-12-23 | Versions in `requirements-dev.txt` are pinned exactly (`==`). |
+| D-025 | 2026-12-23 | The build requires `setuptools>=77`, the first version supporting `license = "MIT"`. It is a minimum, not an exact pin, because it also applies to users building from source. |
+| D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
 
 ## Repository files
 
