@@ -9,8 +9,8 @@ implemented yet.
 
 ## Development setup
 
-Requires Python 3.11 or later; development uses Python 3.13. On Windows, from the
-root of the repository:
+Requires Git, used by pip to install the `pycframe` dependency, and Python 3.11 or
+later; development uses Python 3.13. On Windows, from the root of the repository:
 
 ```powershell
 py -3.13 -m venv .venv

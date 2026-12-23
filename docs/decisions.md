@@ -23,6 +23,8 @@ The baseline working rules set at project start are stated in
 | D-002 | 2026-12-23 | The project is named `rtosmsg`. The same name is used for the repository, the distribution and the import package (`src/rtosmsg/`). |
 | D-024 | 2026-12-23 | The project description, used in `pyproject.toml` and on GitHub, is `C code generator for messages exchanged through FreeRTOS queues`. |
 | D-029 | 2026-12-23 | `README.md` is essential and in English: description, status, development setup and tests, links to `docs/`, license. Usage is documented only when there is something to use. It is also the `readme` of `pyproject.toml`. |
+| D-044 | 2026-12-23 | The fundamental C types come from `pycframe`, a runtime dependency installed from GitHub and pinned to an exact commit. Its code is neither copied nor rewritten here; anything missing is evaluated in its own repository. |
+| D-045 | 2026-12-23 | Modules import the types directly from `pycframe.types`; `rtosmsg` does not re-export them. |
 
 ## Git
 
@@ -102,7 +104,8 @@ The baseline working rules set at project start are stated in
 | Line endings of the generated C code | Application design decision, separate from D-006. |
 | Line length of the generated C code | Application design decision, separate from D-036. |
 | Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
+| Package release | To be decided before 0.1.0. PyPI does not accept packages with `git+https` dependencies such as `pycframe` (D-044). |
 
 ## Open
 
-- Package release
+None.
