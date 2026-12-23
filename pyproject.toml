@@ -14,3 +14,10 @@ authors = [{ name = "Alessandro Salvato" }]
 
 [tool.ruff]
 line-length = 100
+
+[tool.pytest.ini_options]
+addopts = "--cov --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["rtosmsg"]

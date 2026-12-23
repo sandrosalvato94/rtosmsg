@@ -71,6 +71,7 @@ The baseline working rules set at project start are stated in
 | D-036 | 2026-12-23 | The maximum line length of the Python sources is 100 characters. |
 | D-037 | 2026-12-23 | `scripts/check.py` runs linter, formatting check and tests, without modifying files. It is run before every merge into `develop`, and CI runs the same script instead of `scripts/run_tests.py`. |
 | D-038 | 2026-12-23 | No type checking. |
+| D-039 | 2026-12-23 | Line and branch coverage is measured with `pytest-cov` and shown at every test run, without a minimum threshold. |
 
 ## Continuous integration
 
@@ -96,9 +97,9 @@ The baseline working rules set at project start are stated in
 | CRLF exceptions in `.gitattributes` | To be added only if `.bat` or `.cmd` files appear. |
 | Line endings of the generated C code | Application design decision, separate from D-006. |
 | Line length of the generated C code | Application design decision, separate from D-036. |
+| Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
 
 ## Open
 
-- Test coverage
 - Changelog
 - Package release
