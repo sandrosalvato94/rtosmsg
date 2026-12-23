@@ -59,6 +59,7 @@ The baseline working rules set at project start are stated in
 | D-022 | 2026-12-23 | Versions in `requirements-dev.txt` are pinned exactly (`==`). |
 | D-025 | 2026-12-23 | The build requires `setuptools>=77`, the first version supporting `license = "MIT"`. It is a minimum, not an exact pin, because it also applies to users building from source. |
 | D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
+| D-028 | 2026-12-23 | Tests are run with `scripts/run_tests.py`, which deletes `build/`, reinstalls the package and runs pytest. `build/` is deleted because setuptools reuses it and would keep installing modules removed from `src/`. |
 
 ## Repository files
 
@@ -79,7 +80,6 @@ The baseline working rules set at project start are stated in
 
 - Whether `feature/*` branches are pushed to GitHub
 - How compatibility with Python 3.11 is verified
-- Single command to reinstall the package and run the tests
 - README content
 - Test coverage
 - Linter and formatter

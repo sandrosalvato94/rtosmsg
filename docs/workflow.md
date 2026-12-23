@@ -57,8 +57,9 @@ in [decisions.md](decisions.md).
 - Build backend: setuptools.
 - `src/` layout: `src/rtosmsg/`, `tests/`, `docs/`, `pyproject.toml`. Tests run
   against the installed package.
-- The package is installed with `pip install .`, never in editable mode: reinstall it
-  after every change to the sources, before running the tests.
+- The package is installed with `pip install .`, never in editable mode.
+- Run the tests with `.venv\Scripts\python scripts\run_tests.py`: it deletes `build/`,
+  reinstalls the package and runs pytest. Any argument is passed on to pytest.
 - Tests use pytest, a development-only dependency.
 - Development dependencies are listed in `requirements-dev.txt`, pinned to exact
   versions.
