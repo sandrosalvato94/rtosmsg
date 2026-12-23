@@ -66,10 +66,19 @@ in [decisions.md](decisions.md).
   versions.
 - The virtual environment lives in `.venv`.
 
+## Code quality
+
+- Ruff is the linter, with its default rules, and the formatter, with lines up to 100
+  characters.
+- Before every merge into `develop`, run `.venv\Scripts\python scripts\check.py`: it
+  runs linter, formatting check and tests, and never modifies the files.
+- To apply the fixes, run `.venv\Scripts\ruff check --fix` and then
+  `.venv\Scripts\ruff format`.
+
 ## Continuous integration
 
-- GitHub Actions runs the tests at every push to `develop` and `main`, on Linux and
-  Windows, with Python 3.11 and 3.13 (`.github/workflows/ci.yml`).
+- GitHub Actions runs `scripts/check.py` at every push to `develop` and `main`,
+  on Linux and Windows, with Python 3.11 and 3.13 (`.github/workflows/ci.yml`).
 - After a push, check the result. A failure is fixed through a new `feature/*` branch.
 
 ## Windows
