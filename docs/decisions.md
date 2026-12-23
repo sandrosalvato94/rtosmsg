@@ -14,6 +14,7 @@ The baseline working rules set at project start are stated in
 | D-005 | 2026-12-23 | The working rules document is `docs/workflow.md`, written in English. |
 | D-009 | 2026-12-23 | `docs/decisions.md` uses one table per topic with the columns ID, Date and Decision. IDs follow a single progressive numbering and dates use the ISO format (YYYY-MM-DD). |
 | D-010 | 2026-12-23 | New files are written to the working tree and reviewed there by the project owner; they are committed only after approval. |
+| D-014 | 2026-12-23 | Updates to `docs/decisions.md` travel with the `feature/*` branch that puts the decision into practice. Decisions with no associated work enter through the next `feature/*` branch, in a commit of their own. |
 
 ## Project
 
@@ -27,6 +28,33 @@ The baseline working rules set at project start are stated in
 |-------|------------|----------|
 | D-003 | 2026-12-23 | The root commit is made on `main` and contains the initial skeleton; `develop` is created from it. |
 | D-004 | 2026-12-23 | The root commit contains only files whose content is already decided: `.gitattributes`, `.gitignore`, `docs/decisions.md` and `docs/workflow.md`. `pyproject.toml`, `src/rtosmsg/` and `tests/` enter later through a `feature/*` branch. |
+| D-011 | 2026-12-23 | The GitHub repository is created right after the root commit, with `main` and `develop` pushed and `develop` as the default branch. |
+| D-012 | 2026-12-23 | The GitHub repository is public. |
+| D-013 | 2026-12-23 | Commits in this repository use the GitHub no-reply address, set in the local Git configuration of the repository. |
+| D-015 | 2026-12-23 | `feature/*` branches are merged into `develop` locally with `--no-ff`; `develop` is then pushed. |
+| D-023 | 2026-12-23 | The first feature branch is `feature/project-skeleton`. It contains the updated decision log and working rules, `LICENSE`, `pyproject.toml`, `src/rtosmsg/__init__.py`, `requirements-dev.txt` and a first test. |
+
+## License
+
+| ID    | Date       | Decision |
+|-------|------------|----------|
+| D-016 | 2026-12-23 | The project is released under the MIT license. |
+| D-017 | 2026-12-23 | The copyright line in `LICENSE` is `Copyright (c) 2026 Alessandro Salvato`. |
+
+## Versioning
+
+| ID    | Date       | Decision |
+|-------|------------|----------|
+| D-018 | 2026-12-23 | Versions follow SemVer. The version is written by hand in `pyproject.toml` only and updated in the `release/*` branch; the code reads it at runtime with `importlib.metadata`. |
+| D-019 | 2026-12-23 | Between releases `develop` declares the next version with a `.dev0` suffix, starting from `0.1.0.dev0`. The `release/*` branch removes the suffix; after the release `develop` moves to the following version with `.dev0`. |
+
+## Python environment
+
+| ID    | Date       | Decision |
+|-------|------------|----------|
+| D-020 | 2026-12-23 | Tests run against a regular installation (`pip install .`), never an editable one. |
+| D-021 | 2026-12-23 | Development dependencies are declared in `requirements-dev.txt`. |
+| D-022 | 2026-12-23 | Versions in `requirements-dev.txt` are pinned exactly (`==`). |
 
 ## Repository files
 
@@ -45,14 +73,12 @@ The baseline working rules set at project start are stated in
 
 ## Open
 
-- License
-- How `feature/*` branches are merged into `develop` (merge style, pull request or local merge)
-- Creation of the GitHub repository and push policy
+- Whether `feature/*` branches are pushed to GitHub
 - How compatibility with Python 3.11 is verified
-- Editable or regular install for running the tests
+- Single command to reinstall the package and run the tests
 - Test coverage
 - Linter and formatter
 - Type checking
-- Versioning and changelog
+- Changelog
 - CI
 - Package release
