@@ -62,6 +62,14 @@ The baseline working rules set at project start are stated in
 | D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
 | D-028 | 2026-12-23 | Tests are run with `scripts/run_tests.py`, which deletes `build/`, reinstalls the package and runs pytest. `build/` is deleted because setuptools reuses it and would keep installing modules removed from `src/`. |
 
+## Code quality
+
+| ID    | Date       | Decision |
+|-------|------------|----------|
+| D-034 | 2026-12-23 | Ruff is both the linter and the formatter. |
+| D-035 | 2026-12-23 | The linter uses the default rules of Ruff; single rules are added or excluded only when needed. |
+| D-036 | 2026-12-23 | The maximum line length of the Python sources is 100 characters. |
+
 ## Continuous integration
 
 | ID    | Date       | Decision |
@@ -85,11 +93,11 @@ The baseline working rules set at project start are stated in
 |-------|------|
 | CRLF exceptions in `.gitattributes` | To be added only if `.bat` or `.cmd` files appear. |
 | Line endings of the generated C code | Application design decision, separate from D-006. |
+| Line length of the generated C code | Application design decision, separate from D-036. |
 
 ## Open
 
 - Test coverage
-- Linter and formatter
 - Type checking
 - Changelog
 - Package release

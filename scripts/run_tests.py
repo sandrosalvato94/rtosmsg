@@ -21,11 +21,12 @@ def main():
         shutil.rmtree(build_dir)
 
     pip = [sys.executable, "-m", "pip", "--disable-pip-version-check"]
-    install = subprocess.run([*pip, "install", "--quiet", "."], cwd=ROOT)
+    install = subprocess.run([*pip, "install", "--quiet", "."], cwd=ROOT, check=False)
     if install.returncode != 0:
         return install.returncode
 
-    return subprocess.run([sys.executable, "-m", "pytest", *sys.argv[1:]], cwd=ROOT).returncode
+    tests = subprocess.run([sys.executable, "-m", "pytest", *sys.argv[1:]], cwd=ROOT, check=False)
+    return tests.returncode
 
 
 if __name__ == "__main__":
