@@ -30,6 +30,7 @@ in [decisions.md](decisions.md).
 - Work is done on `feature/*` branches, created from `develop` and merged back into
   `develop`.
 - The merge into `develop` is local, with `--no-ff`; `develop` is then pushed.
+- `feature/*` branches stay local and are deleted after the merge.
 - Commits use the GitHub no-reply address, set with `git config user.email` in each
   clone of the repository.
 
@@ -64,6 +65,12 @@ in [decisions.md](decisions.md).
 - Development dependencies are listed in `requirements-dev.txt`, pinned to exact
   versions.
 - The virtual environment lives in `.venv`.
+
+## Continuous integration
+
+- GitHub Actions runs the tests at every push to `develop` and `main`, on Linux and
+  Windows, with Python 3.11 and 3.13 (`.github/workflows/ci.yml`).
+- After a push, check the result. A failure is fixed through a new `feature/*` branch.
 
 ## Windows
 

@@ -62,6 +62,15 @@ The baseline working rules set at project start are stated in
 | D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
 | D-028 | 2026-12-23 | Tests are run with `scripts/run_tests.py`, which deletes `build/`, reinstalls the package and runs pytest. `build/` is deleted because setuptools reuses it and would keep installing modules removed from `src/`. |
 
+## Continuous integration
+
+| ID    | Date       | Decision |
+|-------|------------|----------|
+| D-030 | 2026-12-23 | CI uses GitHub Actions and runs `scripts/run_tests.py` on Python 3.11 and 3.13. This is how compatibility with the minimum version is verified. |
+| D-031 | 2026-12-23 | CI runs on Linux (Ubuntu) and Windows. |
+| D-032 | 2026-12-23 | CI runs on pushes to `develop` and `main` only; `feature/*` branches stay local. A failure found after a merge is fixed through a new `feature/*` branch. |
+| D-033 | 2026-12-23 | Official GitHub actions are referenced by major tag (`actions/checkout@v7`). To be reviewed if third-party actions are used or if CI publishes the package. |
+
 ## Repository files
 
 | ID    | Date       | Decision |
@@ -79,11 +88,8 @@ The baseline working rules set at project start are stated in
 
 ## Open
 
-- Whether `feature/*` branches are pushed to GitHub
-- How compatibility with Python 3.11 is verified
 - Test coverage
 - Linter and formatter
 - Type checking
 - Changelog
-- CI
 - Package release
