@@ -10,8 +10,9 @@ build/
 dist/
 *.egg-info/
 
-# Test cache
+# Test cache and coverage data
 .pytest_cache/
+.coverage
 
 # Linter cache
 .ruff_cache/

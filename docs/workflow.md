@@ -74,6 +74,8 @@ in [decisions.md](decisions.md).
   runs linter, formatting check and tests, and never modifies the files.
 - To apply the fixes, run `.venv\Scripts\ruff check --fix` and then
   `.venv\Scripts\ruff format`.
+- Every test run shows line and branch coverage and lists what was not executed. There
+  is no minimum threshold.
 
 ## Continuous integration
 
