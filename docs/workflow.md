@@ -20,6 +20,8 @@ in [decisions.md](decisions.md).
 - Each entry has an ID (`D-001`, `D-002`, ...), the decision and its date.
 - The document also lists the deferred topics and, at the end, the decisions still
   open.
+- Updates travel with the `feature/*` branch that puts the decision into practice, or
+  with the next one, in a commit of their own, when there is no associated work.
 
 ## Git
 
@@ -27,6 +29,17 @@ in [decisions.md](decisions.md).
 - `develop` is the default branch on GitHub.
 - Work is done on `feature/*` branches, created from `develop` and merged back into
   `develop`.
+- The merge into `develop` is local, with `--no-ff`; `develop` is then pushed.
+- Commits use the GitHub no-reply address, set with `git config user.email` in each
+  clone of the repository.
+
+## Versioning
+
+- Versions follow SemVer and are written only in `pyproject.toml`; the code reads the
+  version at runtime with `importlib.metadata`.
+- `develop` declares the next version with a `.dev0` suffix (`0.1.0.dev0`). The
+  `release/*` branch removes the suffix; after the release `develop` moves to the
+  following version with `.dev0`.
 
 ## Commits
 
@@ -44,7 +57,12 @@ in [decisions.md](decisions.md).
 - Build backend: setuptools.
 - `src/` layout: `src/rtosmsg/`, `tests/`, `docs/`, `pyproject.toml`. Tests run
   against the installed package.
+- The package is installed with `pip install .`, never in editable mode.
+- Run the tests with `.venv\Scripts\python scripts\run_tests.py`: it deletes `build/`,
+  reinstalls the package and runs pytest. Any argument is passed on to pytest.
 - Tests use pytest, a development-only dependency.
+- Development dependencies are listed in `requirements-dev.txt`, pinned to exact
+  versions.
 - The virtual environment lives in `.venv`.
 
 ## Windows
