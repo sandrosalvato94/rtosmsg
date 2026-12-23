@@ -11,6 +11,9 @@ requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Alessandro Salvato" }]
+dependencies = [
+    "pycframe @ git+https://github.com/sandrosalvato94/pycframe@a8684ea4d39042504559c061ae445a1b1fee46d5",
+]
 
 [tool.ruff]
 line-length = 100
