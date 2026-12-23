@@ -70,6 +70,7 @@ The baseline working rules set at project start are stated in
 | D-035 | 2026-12-23 | The linter uses the default rules of Ruff; single rules are added or excluded only when needed. |
 | D-036 | 2026-12-23 | The maximum line length of the Python sources is 100 characters. |
 | D-037 | 2026-12-23 | `scripts/check.py` runs linter, formatting check and tests, without modifying files. It is run before every merge into `develop`, and CI runs the same script instead of `scripts/run_tests.py`. |
+| D-038 | 2026-12-23 | No type checking. |
 
 ## Continuous integration
 
@@ -99,6 +100,5 @@ The baseline working rules set at project start are stated in
 ## Open
 
 - Test coverage
-- Type checking
 - Changelog
 - Package release
