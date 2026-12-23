@@ -104,7 +104,8 @@ The baseline working rules set at project start are stated in
 | Line endings of the generated C code | Application design decision, separate from D-006. |
 | Line length of the generated C code | Application design decision, separate from D-036. |
 | Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
+| Package release | To be decided before 0.1.0. PyPI does not accept packages with `git+https` dependencies such as `pycframe` (D-044). |
 
 ## Open
 
-- Package release
+None.
