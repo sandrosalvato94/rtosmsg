@@ -22,6 +22,7 @@ The baseline working rules set at project start are stated in
 |-------|------------|----------|
 | D-002 | 2026-12-23 | The project is named `rtosmsg`. The same name is used for the repository, the distribution and the import package (`src/rtosmsg/`). |
 | D-024 | 2026-12-23 | The project description, used in `pyproject.toml` and on GitHub, is `C code generator for messages exchanged through FreeRTOS queues`. |
+| D-029 | 2026-12-23 | `README.md` is essential and in English: description, status, development setup and tests, links to `docs/`, license. Usage is documented only when there is something to use. It is also the `readme` of `pyproject.toml`. |
 
 ## Git
 
@@ -80,7 +81,6 @@ The baseline working rules set at project start are stated in
 
 - Whether `feature/*` branches are pushed to GitHub
 - How compatibility with Python 3.11 is verified
-- README content
 - Test coverage
 - Linter and formatter
 - Type checking
