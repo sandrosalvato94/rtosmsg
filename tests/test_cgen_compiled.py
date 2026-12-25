@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 from example import APP, QUEUES
-from pycframe.types import Field, StructType, u8
+from pycframe.types import ArrayType, Field, StructType, u8
 
 from rtosmsg import Protocol, Queue, generate
 
@@ -80,6 +80,25 @@ def test_static_allocation_is_required(example):
     result = compile_c(example, "app_motor_task.c", "-DconfigSUPPORT_STATIC_ALLOCATION=0")
     assert result.returncode != 0
     assert "configSUPPORT_STATIC_ALLOCATION must be 1" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("depth", "length", "error"),
+    [(255, 254, None), (256, 1, "depth_fits"), (1, 255, "element_fits")],
+    ids=["largest", "depth", "element"],
+)
+def test_depth_and_element_size_must_fit_in_ubasetype(tmp_path, depth, length, error):
+    # With the ID, an element is one byte larger than the message.
+    message = StructType("m", [Field("data", ArrayType(u8, length))])
+    generate(Protocol("app", [message]), [Queue("a", [message], depth=depth)], output=tmp_path)
+    result = compile_c(tmp_path, "app_a.c", "-DTEST_UBASE_TYPE=unsigned char")
+    if error is None:
+        assert result.returncode == 0, result.stderr
+    else:
+        assert result.returncode != 0
+        # GCC and Clang word the error differently
+        assert error in result.stderr
+        assert "negative" in result.stderr
 
 
 RECEIVER = """\
