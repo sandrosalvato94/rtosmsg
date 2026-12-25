@@ -62,7 +62,6 @@ in [decisions.md](decisions.md).
   sections are kept as they are, including manual corrections.
 - For the first release the file does not exist yet: use `-o` instead of `--prepend`.
   List only what the project does, without changes to parts that were never released.
-
 - git-cliff 2.14.2 runs in WSL, on a clone of the repository inside the Linux file
   system. It comes from its Linux package on PyPI and is not a development dependency.
 

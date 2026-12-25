@@ -26,6 +26,10 @@ typedef struct {
     } data;
 } element_t;
 
+/* The depth and the size of an element must fit in UBaseType_t. */
+typedef char depth_fits[(APP_LOG_TASK_DEPTH <= (UBaseType_t)-1) ? 1 : -1];
+typedef char element_fits[(sizeof(element_t) <= (UBaseType_t)-1) ? 1 : -1];
+
 static uint8_t storage[APP_LOG_TASK_DEPTH * sizeof(element_t)];
 static StaticQueue_t control;
 static QueueHandle_t handle = NULL;

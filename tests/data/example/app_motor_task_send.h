@@ -6,6 +6,10 @@
 #include "FreeRTOS.h"
 #include "app_proto.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Copy a message into the queue, from a task.
  * Return pdTRUE, or errQUEUE_FULL if there is no room within the given ticks. */
 BaseType_t app_motor_task_send_motor(const app_motor_t *msg, TickType_t wait);
@@ -15,5 +19,9 @@ BaseType_t app_motor_task_send_status(const app_status_t *msg, TickType_t wait);
  * Set *woken to pdFALSE before the call: it becomes pdTRUE if a context switch
  * is needed, see portYIELD_FROM_ISR. Return pdTRUE, or errQUEUE_FULL. */
 BaseType_t app_motor_task_send_status_from_isr(const app_status_t *msg, BaseType_t *woken);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* APP_MOTOR_TASK_SEND_H */

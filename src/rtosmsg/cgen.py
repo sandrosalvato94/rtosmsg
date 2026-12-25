@@ -1,7 +1,7 @@
 """C back-end: turns the description of messages and queues into C files."""
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from os import PathLike
 from pathlib import Path
 
@@ -27,6 +27,16 @@ _ISR_SENDERS_COMMENT = """\
  * Set *woken to pdFALSE before the call: it becomes pdTRUE if a context switch
  * is needed, see portYIELD_FROM_ISR. Return pdTRUE, or errQUEUE_FULL. */"""
 
+# The functions are defined in a C file: C++ code must not decorate their names.
+_CPP_OPEN = """\
+#ifdef __cplusplus
+extern "C" {
+#endif"""
+_CPP_CLOSE = """\
+#ifdef __cplusplus
+}
+#endif"""
+
 _CONFIG_CHECK = """\
 #if (configSUPPORT_STATIC_ALLOCATION != 1)
 #error "configSUPPORT_STATIC_ALLOCATION must be 1 in FreeRTOSConfig.h"
@@ -34,7 +44,7 @@ _CONFIG_CHECK = """\
 
 
 def generate(
-    protocol: Protocol, queues: Sequence[Queue], *, output: str | PathLike[str] = "output"
+    protocol: Protocol, queues: Iterable[Queue], *, output: str | PathLike[str] = "output"
 ) -> None:
     """Write the C files of a protocol and of its queues in the ``output`` directory.
 
@@ -52,10 +62,13 @@ def generate(
             path.write_bytes(content)
 
 
-def render(protocol: Protocol, queues: Sequence[Queue]) -> dict[str, str]:
+def render(protocol: Protocol, queues: Iterable[Queue]) -> dict[str, str]:
     """Return the text of every file to generate, by file name."""
     if not isinstance(protocol, Protocol):
         raise TypeError(f"{protocol!r} is not a Protocol")
+    if isinstance(queues, Queue):
+        raise TypeError(f"queue {queues.name!r} must be in a list")
+    queues = tuple(queues)  # an iterator would always look non-empty
     if not queues:
         raise ValueError(f"protocol {protocol.name!r} has no queues")
 
@@ -106,7 +119,9 @@ def _header(name: str, includes: Sequence[str], declarations: Sequence[str]) -> 
         _BANNER,
         f"#ifndef {guard}\n#define {guard}",
         "\n".join(f'#include "{include}"' for include in includes),
+        _CPP_OPEN,
         *declarations,
+        _CPP_CLOSE,
         f"#endif /* {guard} */\n",
     ]
     return "\n\n".join(blocks)
@@ -227,6 +242,7 @@ class _QueueCode:
             "\n".join(f"#define {m.id_macro} ((uint8_t){m.id}u)" for m in self.messages),
             f"#define {self.depth_macro} {self.queue.depth}u",
             self._element(),
+            self._size_checks(),
             self._variables(),
             self._init_definition(),
             self._receive_definition(),
@@ -250,6 +266,13 @@ typedef struct {{
 {members}
     }} data;
 }} element_t;"""
+
+    def _size_checks(self) -> str:
+        # C99 has no static assertion: an array of negative size does not compile.
+        return f"""\
+/* The depth and the size of an element must fit in UBaseType_t. */
+typedef char depth_fits[({self.depth_macro} <= (UBaseType_t)-1) ? 1 : -1];
+typedef char element_fits[(sizeof(element_t) <= (UBaseType_t)-1) ? 1 : -1];"""
 
     def _variables(self) -> str:
         return f"""\

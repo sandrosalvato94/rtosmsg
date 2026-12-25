@@ -6,9 +6,17 @@
 #include "FreeRTOS.h"
 #include "app_proto.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Copy a message into the queue, from a task.
  * Return pdTRUE, or errQUEUE_FULL if there is no room within the given ticks. */
 BaseType_t app_log_task_send_status(const app_status_t *msg, TickType_t wait);
 BaseType_t app_log_task_send_alarm(const app_alarm_t *msg, TickType_t wait);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* APP_LOG_TASK_SEND_H */

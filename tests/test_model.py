@@ -58,6 +58,11 @@ def test_protocol_rejects_messages_of_the_wrong_type():
         Protocol("app", [u8])
 
 
+def test_protocol_rejects_a_name_of_the_wrong_type():
+    with pytest.raises(TypeError, match="protocol name 5 is not a string"):
+        Protocol(5, [MOTOR])
+
+
 def test_protocol_is_immutable():
     source = [MOTOR]
     protocol = Protocol("app", source)
@@ -113,6 +118,7 @@ def test_queue_rejects_bad_definitions(changes, error):
 @pytest.mark.parametrize(
     ("changes", "error"),
     [
+        ({"name": 5}, "queue name 5 is not a string"),
         ({"messages": ["motor"]}, "'motor' is not a StructType"),
         ({"depth": 2.0}, "is not an integer"),
         ({"depth": True}, "is not an integer"),

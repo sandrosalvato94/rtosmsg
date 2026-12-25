@@ -7,7 +7,11 @@
 #include <stdint.h>
 
 typedef long BaseType_t;
-typedef unsigned long UBaseType_t;
+/* Some ports have a smaller type: the tests of the size checks set it. */
+#ifndef TEST_UBASE_TYPE
+#define TEST_UBASE_TYPE unsigned long
+#endif
+typedef TEST_UBASE_TYPE UBaseType_t;
 typedef uint32_t TickType_t;
 
 typedef struct {
