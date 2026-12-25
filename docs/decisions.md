@@ -119,6 +119,7 @@ The baseline working rules set at project start are stated in
 | D-065 | 2026-12-25 | Generated files always have LF line endings, so that the same description gives identical files on every platform. Lines are up to 100 characters long, unless a single name does not fit. |
 | D-066 | 2026-12-25 | The message IDs are defined only in the `.c` files. `generate` checks the whole description, C name conflicts included, before writing, and leaves untouched the files that are already up to date. The default directory is `output/`, inside the one where the script is launched. |
 | D-067 | 2026-12-25 | The tests with Ceedling run in CI and, on the development machine, in WSL, where no Windows executable is created. This extends D-057. They use a queue that really copies the messages, and CMock to check the calls to FreeRTOS. The version of Ceedling is pinned. |
+| D-068 | 2026-12-25 | The generated code is also run with the real FreeRTOS kernel (V11.3.3, port for Linux), in CI and in WSL. The kernel is downloaded at a fixed commit and is not part of the repository. The test links no heap, to prove that the generated code does not need one. |
 
 ## Repository files
 

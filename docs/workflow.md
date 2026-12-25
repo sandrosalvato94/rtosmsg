@@ -117,6 +117,10 @@ in [decisions.md](decisions.md).
   `tests` inside the Linux file system and run `ceedling gcov:all` in `tests/ceedling`.
   Ceedling is installed with `gem install --user-install ceedling -v 1.2.3`; the version is
   the same in the CI workflow and in `project.yml`.
+- Another job runs the same files with the real FreeRTOS kernel, in its port for Linux:
+  the project is in `tests/kernel`. The kernel is downloaded at a fixed commit and is not
+  part of this repository. In WSL, on a copy of `tests`, run
+  `make KERNEL=<directory of FreeRTOS-Kernel>` in `tests/kernel`.
 - After a push, check the result. A failure is fixed through a new `feature/*` branch.
 
 ## Windows

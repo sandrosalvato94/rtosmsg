@@ -5,8 +5,8 @@ C code generator for messages exchanged through FreeRTOS queues.
 Describe messages and queues in a short Python script: `rtosmsg` writes the C code that
 sends them, receives them and passes each one to its own function.
 
-> **Status:** in development, not released yet. The generated code is compiled and run in
-> the tests with a simulated queue. It has not been tried on real hardware yet.
+> **Status:** in development, not released yet. The tests run the generated code with the
+> FreeRTOS kernel on Linux. It has not been tried on real hardware yet.
 
 ## Why
 
@@ -139,9 +139,10 @@ void limit_switch_isr(void)
 
 ### FreeRTOS
 
-- `configSUPPORT_STATIC_ALLOCATION` must be 1. Depending on its version and configuration,
-  FreeRTOS may then require functions such as `vApplicationGetIdleTaskMemory`.
-- The generated code is C99.
+- `configSUPPORT_STATIC_ALLOCATION` must be 1. FreeRTOS then requires functions such as
+  `vApplicationGetIdleTaskMemory`; in recent versions it provides them itself if
+  `configKERNEL_PROVIDED_STATIC_MEMORY` is 1.
+- The generated code is C99. It is tested with FreeRTOS V11.3.3.
 
 ### Limits
 
