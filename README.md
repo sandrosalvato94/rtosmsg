@@ -5,8 +5,9 @@ C code generator for messages exchanged through FreeRTOS queues.
 Describe messages and queues in a short Python script: `rtosmsg` writes the C code that
 sends them, receives them and passes each one to its own function.
 
-> **Status:** first release. The tests run the generated code with the FreeRTOS kernel on
-> Linux. It has not been tried on real hardware yet.
+> **Status:** early versions (0.x): the description in Python and the generated C code can
+> still change between releases. The tests run the generated code with the FreeRTOS kernel
+> on Linux, from C and from C++. It has not been tried on real hardware yet.
 
 ## Why
 
@@ -181,7 +182,8 @@ py -3.13 -m venv .venv
 ```
 
 The last command installs the package and runs the tests. If GCC or Clang is on the PATH,
-the generated code is also checked by the compiler.
+the generated code is also checked by the C compiler and, where there is one, by the C++
+compiler.
 
 - [Workflow](docs/workflow.md): working rules of the project.
 - [Decisions](docs/decisions.md): log of the decisions taken and still open.
