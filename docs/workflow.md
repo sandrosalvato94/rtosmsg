@@ -11,6 +11,10 @@ in [decisions.md](decisions.md).
   cons and a motivated recommendation; work resumes after the owner's answer.
 - One step at a time: one decision per message, without anticipating the next ones.
 - No code is written before the step has been agreed.
+- New and changed files are left in the working tree for the owner's review. Commits,
+  merges and pushes are made only after the owner's approval.
+- What is written is actually run, error cases included. Anything that could not be
+  verified is reported.
 - A decision, once taken, stays valid. If a concrete reason to review it emerges, it
   is reported to the owner; it is never changed unilaterally.
 
@@ -41,6 +45,10 @@ in [decisions.md](decisions.md).
 - `develop` declares the next version with a `.dev0` suffix (`0.1.0.dev0`). The
   `release/*` branch removes the suffix; after the release `develop` moves to the
   following version with `.dev0`.
+- A release is an annotated tag `vX.Y.Z` on `main`, on the merge commit of the
+  `release/*` branch, which is then merged into `develop` too. Both merges use
+  `--no-ff`.
+- `main` always contains the latest release.
 
 ## Changelog
 
@@ -50,6 +58,7 @@ in [decisions.md](decisions.md).
   `.venv\Scripts\git-cliff --unreleased --tag 0.2.0 --prepend CHANGELOG.md`. Existing
   sections are kept as they are, including manual corrections.
 - For the first release the file does not exist yet: use `-o` instead of `--prepend`.
+  List only what the project does, without changes to parts that were never released.
 
 ## Commits
 

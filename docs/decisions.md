@@ -15,6 +15,8 @@ The baseline working rules set at project start are stated in
 | D-009 | 2026-12-23 | `docs/decisions.md` uses one table per topic with the columns ID, Date and Decision. IDs follow a single progressive numbering and dates use the ISO format (YYYY-MM-DD). |
 | D-010 | 2026-12-23 | New files are written to the working tree and reviewed there by the project owner; they are committed only after approval. |
 | D-014 | 2026-12-23 | Updates to `docs/decisions.md` travel with the `feature/*` branch that puts the decision into practice. Decisions with no associated work enter through the next `feature/*` branch, in a commit of their own. |
+| D-060 | 2026-12-25 | Merges and pushes, like commits, are made only after the approval of the project owner. This extends D-010. |
+| D-061 | 2026-12-25 | What is written is actually run, error cases included, and anything that could not be verified is reported. |
 
 ## Project
 
@@ -25,6 +27,7 @@ The baseline working rules set at project start are stated in
 | D-029 | 2026-12-23 | `README.md` is essential and in English: description, status, development setup and tests, links to `docs/`, license. Usage is documented only when there is something to use. It is also the `readme` of `pyproject.toml`. |
 | D-044 | 2026-12-23 | The fundamental C types come from `pycframe`, a runtime dependency installed from GitHub and pinned to an exact commit. Its code is neither copied nor rewritten here; anything missing is evaluated in its own repository. |
 | D-045 | 2026-12-23 | Modules import the types directly from `pycframe.types`; `rtosmsg` does not re-export them. |
+| D-062 | 2026-12-25 | `README.md`, in English, presents the project to those who find it on GitHub: what it does, why to use it, quick start, then details, development and license. It does not describe features that do not exist yet. It is also the `readme` of `pyproject.toml`. This replaces D-029. |
 
 ## Git
 
@@ -56,6 +59,8 @@ The baseline working rules set at project start are stated in
 | D-019 | 2026-12-23 | Between releases `develop` declares the next version with a `.dev0` suffix, starting from `0.1.0.dev0`. The `release/*` branch removes the suffix; after the release `develop` moves to the following version with `.dev0`. |
 | D-040 | 2026-12-23 | The changelog is generated from the commit messages. |
 | D-043 | 2026-12-23 | The changelog is generated with git-cliff, configured in `pyproject.toml`. `CHANGELOG.md` is versioned, generated in the `release/*` branch and reviewed before the commit. It lists only `feat`, `fix` and incompatible changes. |
+| D-063 | 2026-12-25 | A release is an annotated tag `vX.Y.Z` on `main`, on the merge commit of the `release/*` branch, which is then merged into `develop` too. Both merges use `--no-ff`. `main` always contains the latest release. |
+| D-064 | 2026-12-25 | The changelog of the first release lists only what the project does, without changes to parts that were never released. |
 
 ## Python environment
 
