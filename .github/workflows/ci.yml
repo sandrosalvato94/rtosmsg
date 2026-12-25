@@ -51,3 +51,20 @@ jobs:
       - name: Run the generated code
         working-directory: tests/ceedling
         run: ceedling gcov:all
+
+  freertos:
+    name: Real FreeRTOS kernel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get FreeRTOS V11.3.3
+        uses: actions/checkout@v7
+        with:
+          repository: FreeRTOS/FreeRTOS-Kernel
+          ref: 89592801dd8b73329a7583719b7e3567b50910e5
+          path: tests/kernel/kernel
+
+      - name: Run the generated code
+        working-directory: tests/kernel
+        run: make
