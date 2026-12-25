@@ -1,5 +1,10 @@
 # rtosmsg
 
+[![CI][ci-badge]][ci]
+
+[ci]: https://github.com/sandrosalvato94/rtosmsg/actions/workflows/ci.yml
+[ci-badge]: https://github.com/sandrosalvato94/rtosmsg/actions/workflows/ci.yml/badge.svg
+
 C code generator for messages exchanged through FreeRTOS queues.
 
 Describe messages and queues in a short Python script: `rtosmsg` writes the C code that
