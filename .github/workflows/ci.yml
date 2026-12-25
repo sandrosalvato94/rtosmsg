@@ -36,3 +36,18 @@ jobs:
 
       - name: Run the checks
         run: python scripts/check.py
+
+  generated-code:
+    name: Generated C code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Ceedling
+        run: |
+          gem install --user-install --no-document ceedling -v 1.2.3
+          echo "$(ruby -e 'print Gem.user_dir')/bin" >> "$GITHUB_PATH"
+
+      - name: Run the generated code
+        working-directory: tests/ceedling
+        run: ceedling gcov:all

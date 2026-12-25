@@ -118,6 +118,7 @@ The baseline working rules set at project start are stated in
 | D-057 | 2026-12-23 | The generated C is compared with expected files and checked by a compiler with `-fsyntax-only`, without creating executables, which antivirus programs often stop. Its behaviour is tested with Ceedling (Unity, CMock and gcov) only in CI, on Linux. |
 | D-065 | 2026-12-25 | Generated files always have LF line endings, so that the same description gives identical files on every platform. Lines are up to 100 characters long, unless a single name does not fit. |
 | D-066 | 2026-12-25 | The message IDs are defined only in the `.c` files. `generate` checks the whole description, C name conflicts included, before writing, and leaves untouched the files that are already up to date. The default directory is `output/`, inside the one where the script is launched. |
+| D-067 | 2026-12-25 | The tests with Ceedling run in CI and, on the development machine, in WSL, where no Windows executable is created. This extends D-057. They use a queue that really copies the messages, and CMock to check the calls to FreeRTOS. The version of Ceedling is pinned. |
 
 ## Repository files
 
