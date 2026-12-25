@@ -67,6 +67,7 @@ The baseline working rules set at project start are stated in
 | D-025 | 2026-12-23 | The build requires `setuptools>=77`, the first version supporting `license = "MIT"`. It is a minimum, not an exact pin, because it also applies to users building from source. |
 | D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
 | D-028 | 2026-12-23 | Tests are run with `scripts/run_tests.py`, which deletes `build/`, reinstalls the package and runs pytest. `build/` is deleted because setuptools reuses it and would keep installing modules removed from `src/`. |
+| D-058 | 2026-12-24 | Newly created executables are never started on the development machine, because the antivirus sandbox can cause a blue screen. Python tools are started with `python -m`. |
 
 ## Code quality
 
@@ -78,6 +79,7 @@ The baseline working rules set at project start are stated in
 | D-037 | 2026-12-23 | `scripts/check.py` runs linter, formatting check and tests, without modifying files. It is run before every merge into `develop`, and CI runs the same script instead of `scripts/run_tests.py`. |
 | D-038 | 2026-12-23 | No type checking. |
 | D-039 | 2026-12-23 | Line and branch coverage is measured with `pytest-cov` and shown at every test run, without a minimum threshold. |
+| D-059 | 2026-12-25 | Ruff runs only in CI. `scripts/check.py` skips linter and formatting elsewhere, and in CI it shows the formatting changes to make. This replaces D-037 for the local run. |
 
 ## Continuous integration
 
@@ -132,4 +134,4 @@ The baseline working rules set at project start are stated in
 
 ## Open
 
-None.
+- How to run git-cliff, which is a native executable, for the first release (D-058)

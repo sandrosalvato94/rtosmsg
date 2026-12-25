@@ -90,9 +90,10 @@ in [decisions.md](decisions.md).
 - Ruff is the linter, with its default rules, and the formatter, with lines up to 100
   characters.
 - Before every merge into `develop`, run `.venv\Scripts\python scripts\check.py`: it
-  runs linter, formatting check and tests, and never modifies the files.
-- To apply the fixes, run `.venv\Scripts\ruff check --fix` and then
-  `.venv\Scripts\ruff format`.
+  runs the tests and never modifies the files.
+- Ruff runs only in CI, through the same script, because it is a native executable (see
+  [Windows](#windows)). The CI log shows the changes to make, which are applied by hand
+  through a new `feature/*` branch.
 - Every test run shows line and branch coverage and lists what was not executed. There
   is no minimum threshold.
 
@@ -106,6 +107,10 @@ in [decisions.md](decisions.md).
 
 - `python` on the PATH opens the Microsoft Store alias: use the launcher
   `py -3.13` instead.
+- Newly created executables are never started on the development machine: the sandbox of
+  the antivirus can cause a blue screen. This applies to the commands in `.venv\Scripts`
+  and to C programs just compiled. Use `.venv\Scripts\python -m <module>`. If a new
+  executable is really needed, ask the project owner first.
 
 ## Files
 
