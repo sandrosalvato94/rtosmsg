@@ -133,7 +133,8 @@ void limit_switch_isr(void)
 - Each receiving task has one queue, which can carry several messages. The same message
   can be in several queues.
 - `depth` is the number of messages a queue can hold.
-- Wrong descriptions, C name conflicts included, are rejected before any file is written.
+- Wrong descriptions, conflicts between the generated C names included, are rejected
+  before any file is written.
 - `generate(..., output="rte/generated")` changes the directory. A relative path starts
   from the directory where the script is launched.
 
@@ -151,6 +152,10 @@ void limit_switch_isr(void)
   copy of the message on the stack, in interrupts too.
 - The functions that receive a message get a pointer that is valid only during the call.
 - The files of a queue that is renamed or removed are not deleted.
+- The handle of a queue is private to the generated code: FreeRTOS functions that need
+  it, such as queue sets or `uxQueueMessagesWaiting`, cannot be used.
+- Names are not compared with the macros of FreeRTOS and of the C library: a field named
+  `pdTRUE` or `NULL` gives code that does not compile.
 - All the messages of a firmware are in one `Protocol`, so every component that uses a
   queue sees the structs of all the messages.
 

@@ -40,6 +40,8 @@ class Protocol:
     messages: Sequence[StructType]
 
     def __post_init__(self) -> None:
+        if not isinstance(self.name, str):
+            raise TypeError(f"protocol name {self.name!r} is not a string")
         owner = f"protocol {self.name!r}"
         object.__setattr__(self, "messages", _checked_messages(self.messages, owner))
         if not self.messages:
@@ -69,6 +71,8 @@ class Queue:
     from_isr: Sequence[StructType] = ()
 
     def __post_init__(self) -> None:
+        if not isinstance(self.name, str):
+            raise TypeError(f"queue name {self.name!r} is not a string")
         owner = f"queue {self.name!r}"
         # C keywords are allowed: the name is always preceded by the protocol.
         if not (self.name.isascii() and self.name.isidentifier()):
