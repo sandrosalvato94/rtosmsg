@@ -143,6 +143,8 @@ void limit_switch_isr(void)
 - `configSUPPORT_STATIC_ALLOCATION` must be 1. FreeRTOS then requires functions such as
   `vApplicationGetIdleTaskMemory`; in recent versions it provides them itself if
   `configKERNEL_PROVIDED_STATIC_MEMORY` is 1.
+- The depth of a queue and the size of its elements must fit in `UBaseType_t`, which has
+  8 bits in some ports: otherwise the generated code does not compile.
 - The generated code is C99, and its headers can be included from C++. It is tested with
   FreeRTOS V11.3.3.
 

@@ -242,6 +242,7 @@ class _QueueCode:
             "\n".join(f"#define {m.id_macro} ((uint8_t){m.id}u)" for m in self.messages),
             f"#define {self.depth_macro} {self.queue.depth}u",
             self._element(),
+            self._size_checks(),
             self._variables(),
             self._init_definition(),
             self._receive_definition(),
@@ -265,6 +266,13 @@ typedef struct {{
 {members}
     }} data;
 }} element_t;"""
+
+    def _size_checks(self) -> str:
+        # C99 has no static assertion: an array of negative size does not compile.
+        return f"""\
+/* The depth and the size of an element must fit in UBaseType_t. */
+typedef char depth_fits[({self.depth_macro} <= (UBaseType_t)-1) ? 1 : -1];
+typedef char element_fits[(sizeof(element_t) <= (UBaseType_t)-1) ? 1 : -1];"""
 
     def _variables(self) -> str:
         return f"""\
