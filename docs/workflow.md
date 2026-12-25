@@ -110,6 +110,13 @@ in [decisions.md](decisions.md).
 
 - GitHub Actions runs `scripts/check.py` at every push to `develop` and `main`,
   on Linux and Windows, with Python 3.11 and 3.13 (`.github/workflows/ci.yml`).
+- A separate job runs the generated C code on Linux with Ceedling, whose project is in
+  `tests/ceedling`. The sources are the files in `tests/data/example`, which the tests in
+  Python compare with the output of the generator.
+- The same tests can be run on the development machine in WSL, never in Windows: copy
+  `tests` inside the Linux file system and run `ceedling gcov:all` in `tests/ceedling`.
+  Ceedling is installed with `gem install --user-install ceedling -v 1.2.3`; the version is
+  the same in the CI workflow and in `project.yml`.
 - After a push, check the result. A failure is fixed through a new `feature/*` branch.
 
 ## Windows

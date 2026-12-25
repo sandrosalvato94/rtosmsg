@@ -1,0 +1,61 @@
+# Runs the generated C code. The sources are the expected files of the tests in
+# Python, which check that they are identical to the output of the generator.
+---
+:project:
+  :name: rtosmsg
+  :which_ceedling: gem
+  :ceedling_version: 1.2.3
+  :use_mocks: TRUE
+  :build_root: build
+  :test_file_prefix: test_
+  :default_tasks:
+    - test:all
+
+:plugins:
+  :enabled:
+    - report_tests_pretty_stdout
+    - gcov
+
+:paths:
+  :test:
+    - test/**
+  # Files in :support would be linked to every test, mocks of queue.h included
+  :source:
+    - ../data/example/**
+    - fakes/**
+  :include:
+    - ../data/example/**
+    - ../freertos/**
+    - fakes/**
+
+:flags:
+  :test:
+    :compile:
+      - -std=c99
+      - -Wall
+      - -Wextra
+      - -fsanitize=address,undefined
+      - -fno-sanitize-recover=all
+    :link:
+      - -fsanitize=address,undefined
+  :gcov:
+    :compile:
+      - -std=c99
+      - -Wall
+      - -Wextra
+      - -fsanitize=address,undefined
+      - -fno-sanitize-recover=all
+    :link:
+      - -fsanitize=address,undefined
+
+:cmock:
+  :mock_prefix: mock_
+  :plugins:
+    - :ignore
+    - :ignore_arg
+    - :callback
+  :treat_as:
+    BaseType_t: INT
+    UBaseType_t: UINT
+    TickType_t: UINT32
+...
