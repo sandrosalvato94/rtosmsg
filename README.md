@@ -5,8 +5,8 @@ C code generator for messages exchanged through FreeRTOS queues.
 Describe messages and queues in a short Python script: `rtosmsg` writes the C code that
 sends them, receives them and passes each one to its own function.
 
-> **Status:** in development, not released yet. The tests run the generated code with the
-> FreeRTOS kernel on Linux. It has not been tried on real hardware yet.
+> **Status:** first release. The tests run the generated code with the FreeRTOS kernel on
+> Linux. It has not been tried on real hardware yet.
 
 ## Why
 
@@ -27,7 +27,7 @@ common mistakes. With `rtosmsg`:
 `rtosmsg` requires Python 3.11 or later and Git:
 
 ```
-python -m pip install "rtosmsg @ git+https://github.com/sandrosalvato94/rtosmsg@develop"
+python -m pip install "rtosmsg @ git+https://github.com/sandrosalvato94/rtosmsg@v0.1.0"
 ```
 
 ### 1. Describe messages and queues
@@ -161,6 +161,8 @@ A component that sends messages can be tested alone with CMock, by replacing
 suitable, because its mock also defines the functions you write.
 
 ## Development
+
+What changes in each version is in the [changelog](CHANGELOG.md).
 
 Development uses Python 3.13. On Windows, from the root of the repository:
 

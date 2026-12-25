@@ -61,6 +61,8 @@ The baseline working rules set at project start are stated in
 | D-043 | 2026-12-23 | The changelog is generated with git-cliff, configured in `pyproject.toml`. `CHANGELOG.md` is versioned, generated in the `release/*` branch and reviewed before the commit. It lists only `feat`, `fix` and incompatible changes. |
 | D-063 | 2026-12-25 | A release is an annotated tag `vX.Y.Z` on `main`, on the merge commit of the `release/*` branch, which is then merged into `develop` too. Both merges use `--no-ff`. `main` always contains the latest release. |
 | D-064 | 2026-12-25 | The changelog of the first release lists only what the project does, without changes to parts that were never released. |
+| D-069 | 2026-12-25 | Releases are distributed only on GitHub, with the tag of D-063 and a GitHub release that shows the changelog. |
+| D-070 | 2026-12-25 | git-cliff runs in WSL, in its Linux version, and is no longer in `requirements-dev.txt`, so that its executables are not installed in Windows (D-058). |
 
 ## Python environment
 
@@ -137,8 +139,10 @@ The baseline working rules set at project start are stated in
 | Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
 | Several protocols in a firmware | One header of structs for each functional area, so that software components do not see the types of all the messages (D-048). |
 | `rtosmsg` command | It can be added on top of `generate` (D-047). |
-| Package release | To be decided before 0.1.0. PyPI does not accept packages with `git+https` dependencies such as `pycframe` (D-044). |
+| Publication on PyPI | PyPI does not accept packages with `git+https` dependencies: `pycframe` must be stable and published first (D-044, D-069). |
+| Test on real hardware | It needs a board. Until then `README.md` says that the code has not been tried on hardware. |
+| Test on an emulated Cortex-M | With QEMU, to check the ARM compiler and the interrupts without a board. |
 
 ## Open
 
-- How to run git-cliff, which is a native executable, for the first release (D-058)
+None.
