@@ -142,7 +142,8 @@ void limit_switch_isr(void)
 - `configSUPPORT_STATIC_ALLOCATION` must be 1. FreeRTOS then requires functions such as
   `vApplicationGetIdleTaskMemory`; in recent versions it provides them itself if
   `configKERNEL_PROVIDED_STATIC_MEMORY` is 1.
-- The generated code is C99. It is tested with FreeRTOS V11.3.3.
+- The generated code is C99, and its headers can be included from C++. It is tested with
+  FreeRTOS V11.3.3.
 
 ### Limits
 

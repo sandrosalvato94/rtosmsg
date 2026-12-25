@@ -6,6 +6,10 @@
 #include "FreeRTOS.h"
 #include "app_proto.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Creates the queue. Call it once, before any other function of the queue. */
 void app_motor_task_init(void);
 
@@ -16,5 +20,9 @@ BaseType_t app_motor_task_receive(TickType_t wait);
 /* To be written by the user. The message is valid only during the call. */
 void app_motor_task_on_motor(const app_motor_t *msg);
 void app_motor_task_on_status(const app_status_t *msg);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* APP_MOTOR_TASK_H */
