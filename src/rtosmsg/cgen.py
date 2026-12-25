@@ -27,6 +27,16 @@ _ISR_SENDERS_COMMENT = """\
  * Set *woken to pdFALSE before the call: it becomes pdTRUE if a context switch
  * is needed, see portYIELD_FROM_ISR. Return pdTRUE, or errQUEUE_FULL. */"""
 
+# The functions are defined in a C file: C++ code must not decorate their names.
+_CPP_OPEN = """\
+#ifdef __cplusplus
+extern "C" {
+#endif"""
+_CPP_CLOSE = """\
+#ifdef __cplusplus
+}
+#endif"""
+
 _CONFIG_CHECK = """\
 #if (configSUPPORT_STATIC_ALLOCATION != 1)
 #error "configSUPPORT_STATIC_ALLOCATION must be 1 in FreeRTOSConfig.h"
@@ -106,7 +116,9 @@ def _header(name: str, includes: Sequence[str], declarations: Sequence[str]) -> 
         _BANNER,
         f"#ifndef {guard}\n#define {guard}",
         "\n".join(f'#include "{include}"' for include in includes),
+        _CPP_OPEN,
         *declarations,
+        _CPP_CLOSE,
         f"#endif /* {guard} */\n",
     ]
     return "\n\n".join(blocks)
