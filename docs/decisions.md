@@ -116,6 +116,8 @@ The baseline working rules set at project start are stated in
 | D-055 | 2026-12-23 | The function that sends a message from an interrupt is generated only for the messages listed in `from_isr`. The one for tasks is always generated. |
 | D-056 | 2026-12-23 | Each queue has its own files, so that a software component sees only its messages: `<protocol>_<queue>.h` for the receiver, `<protocol>_<queue>_send.h` for the senders and `<protocol>_<queue>.c`. |
 | D-057 | 2026-12-23 | The generated C is compared with expected files and checked by a compiler with `-fsyntax-only`, without creating executables, which antivirus programs often stop. Its behaviour is tested with Ceedling (Unity, CMock and gcov) only in CI, on Linux. |
+| D-065 | 2026-12-25 | Generated files always have LF line endings, so that the same description gives identical files on every platform. Lines are up to 100 characters long, unless a single name does not fit. |
+| D-066 | 2026-12-25 | The message IDs are defined only in the `.c` files. `generate` checks the whole description, C name conflicts included, before writing, and leaves untouched the files that are already up to date. The default directory is `output/`, inside the one where the script is launched. |
 
 ## Repository files
 
@@ -130,8 +132,6 @@ The baseline working rules set at project start are stated in
 | Topic | Note |
 |-------|------|
 | CRLF exceptions in `.gitattributes` | To be added only if `.bat` or `.cmd` files appear. |
-| Line endings of the generated C code | Application design decision, separate from D-006. |
-| Line length of the generated C code | Application design decision, separate from D-036. |
 | Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
 | Several protocols in a firmware | One header of structs for each functional area, so that software components do not see the types of all the messages (D-048). |
 | `rtosmsg` command | It can be added on top of `generate` (D-047). |
