@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rtosmsg"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "C code generator for messages exchanged through FreeRTOS queues"
 readme = "README.md"
 requires-python = ">=3.11"
