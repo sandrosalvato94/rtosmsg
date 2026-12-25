@@ -1,7 +1,7 @@
 """C back-end: turns the description of messages and queues into C files."""
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from os import PathLike
 from pathlib import Path
 
@@ -44,7 +44,7 @@ _CONFIG_CHECK = """\
 
 
 def generate(
-    protocol: Protocol, queues: Sequence[Queue], *, output: str | PathLike[str] = "output"
+    protocol: Protocol, queues: Iterable[Queue], *, output: str | PathLike[str] = "output"
 ) -> None:
     """Write the C files of a protocol and of its queues in the ``output`` directory.
 
@@ -62,10 +62,13 @@ def generate(
             path.write_bytes(content)
 
 
-def render(protocol: Protocol, queues: Sequence[Queue]) -> dict[str, str]:
+def render(protocol: Protocol, queues: Iterable[Queue]) -> dict[str, str]:
     """Return the text of every file to generate, by file name."""
     if not isinstance(protocol, Protocol):
         raise TypeError(f"{protocol!r} is not a Protocol")
+    if isinstance(queues, Queue):
+        raise TypeError(f"queue {queues.name!r} must be in a list")
+    queues = tuple(queues)  # an iterator would always look non-empty
     if not queues:
         raise ValueError(f"protocol {protocol.name!r} has no queues")
 

@@ -138,11 +138,18 @@ def test_message_names_that_differ_only_by_suffix_are_rejected():
     [
         ("app", QUEUES, "'app' is not a Protocol"),
         (APP, ["motor_task"], "'motor_task' is not a Queue"),
+        (APP, MOTOR_TASK, "queue 'motor_task' must be in a list"),
     ],
 )
 def test_arguments_of_the_wrong_type_are_rejected(protocol, queues, error):
     with pytest.raises(TypeError, match=error):
         render(protocol, queues)
+
+
+def test_queues_can_come_from_an_iterator():
+    assert render(APP, iter(QUEUES)) == render(APP, QUEUES)
+    with pytest.raises(ValueError, match="has no queues"):
+        render(APP, iter([]))
 
 
 def test_unused_messages_are_allowed():
