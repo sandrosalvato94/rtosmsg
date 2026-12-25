@@ -27,7 +27,7 @@ common mistakes. With `rtosmsg`:
 `rtosmsg` requires Python 3.11 or later and Git:
 
 ```
-python -m pip install "rtosmsg @ git+https://github.com/sandrosalvato94/rtosmsg@v0.1.0"
+python -m pip install "rtosmsg @ git+https://github.com/sandrosalvato94/rtosmsg@v0.2.0"
 ```
 
 ### 1. Describe messages and queues
