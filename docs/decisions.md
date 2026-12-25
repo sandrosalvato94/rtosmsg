@@ -125,6 +125,8 @@ The baseline working rules set at project start are stated in
 | D-071 | 2026-12-25 | The headers of each queue always declare their functions inside `extern "C"`, so that C++ code can call them and define the functions of the receiver. `<protocol>_proto.h` contains only types and needs none. |
 | D-072 | 2026-12-25 | The C linkage of the generated functions is checked by a C++ compiler with `-fsyntax-only`, where one is on the PATH, and by a component written in C++ in the test with the real kernel (D-068). |
 | D-073 | 2026-12-25 | The generated code does not compile if the depth of a queue or the size of its elements does not fit in `UBaseType_t`, whose width depends on the port. The check is an array of negative size, because C99 has no static assertion, and costs nothing at run time. |
+| D-074 | 2026-12-25 | The send functions do not clear the element of the queue before filling it. The bytes that the message does not use are copied as they are and never read; clearing them would cost time at every send, in interrupts too. To be reviewed if a static analyser or MISRA conformity requires it. |
+| D-075 | 2026-12-25 | The names of the fields are not compared with the macros of FreeRTOS and of the C library, whose list depends on the port and on the configuration. A field with such a name is stopped by the C compiler, and `README.md` lists the limit. |
 
 ## Repository files
 
