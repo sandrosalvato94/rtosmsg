@@ -3,7 +3,8 @@
  * - motor_task (high priority) receives from the queue with the same name;
  * - driver (medium priority) sends the messages and checks what happens;
  * - log_task (low priority) receives only in the last test;
- * - the tick hook, which runs as an interrupt, sends the status messages. */
+ * - the tick hook, which runs as an interrupt, sends the status messages;
+ * - cpp_component.cpp, written in C++, sends and receives the status of log_task. */
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,6 +16,7 @@
 #include "app_log_task_send.h"
 #include "app_motor_task.h"
 #include "app_motor_task_send.h"
+#include "cpp_component.h"
 
 #define LOG_TASK_DEPTH 20u
 #define MESSAGES 5000u
@@ -36,7 +38,6 @@ static StaticTask_t log_control;
 
 static volatile unsigned motor_calls;
 static volatile unsigned motor_status_calls;
-static volatile unsigned log_status_calls;
 static volatile unsigned alarm_calls;
 static volatile unsigned wrong_contents;
 static volatile uint32_t last_rpm;
@@ -72,12 +73,6 @@ void app_motor_task_on_status(const app_status_t *msg)
         wrong_contents++;
     }
     motor_status_calls++;
-}
-
-void app_log_task_on_status(const app_status_t *msg)
-{
-    (void)msg;
-    log_status_calls++;
 }
 
 void app_log_task_on_alarm(const app_alarm_t *msg)
@@ -167,9 +162,17 @@ static void test_full_queue(void)
     }
     CHECK(app_log_task_receive(0) == pdFALSE);
     CHECK(alarm_calls == LOG_TASK_DEPTH);
-    CHECK(log_status_calls == 0);
+    CHECK(cpp_log_status_calls() == 0);
     CHECK(wrong_contents == 0);
     passed("the other messages arrive in order");
+}
+
+static void test_cpp_component(void)
+{
+    CHECK(cpp_send_log_status(0) == pdTRUE);
+    CHECK(app_log_task_receive(0) == pdTRUE);
+    CHECK(cpp_log_status_calls() == 1);
+    passed("a component written in C++ sends and receives a message");
 }
 
 static void test_many_messages(void)
@@ -223,6 +226,7 @@ static void driver(void *argument)
     test_interrupt();
     test_receive_timeout();
     test_full_queue();
+    test_cpp_component();
     test_many_messages();
     _Exit(0);
 }
