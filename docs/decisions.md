@@ -88,6 +88,7 @@ The baseline working rules set at project start are stated in
 | D-038 | 2026-12-23 | No type checking. |
 | D-039 | 2026-12-23 | Line and branch coverage is measured with `pytest-cov` and shown at every test run, without a minimum threshold. |
 | D-059 | 2026-12-25 | Ruff runs only in CI. `scripts/check.py` skips linter and formatting elsewhere, and in CI it shows the formatting changes to make. This replaces D-037 for the local run. |
+| D-077 | 2026-12-31 | On the development machine the checks run inside WSL, with `wsl -e bash scripts/check.sh`: it runs `scripts/check.py` with Python 3.13 and 3.11 in parallel, each on its own copy of the project in the Linux file system. The virtual environments are created again when the dependencies change, because `pip` keeps an installed package that declares the same version. This extends D-037. |
 
 ## Continuous integration
 
