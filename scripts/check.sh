@@ -38,6 +38,8 @@ check() {
         --exclude=__pycache__/ --exclude=.pytest_cache/ --exclude=.ruff_cache/ \
         --exclude='*.egg-info/' \
         "$source_dir/" "$work/"
+    # Ruff would check the modules left here by the last installation.
+    rm -rf "$work/build"
     cd "$work"
 
     # pip keeps an installed package that declares the same version, even if it comes from
