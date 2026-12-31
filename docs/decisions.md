@@ -76,6 +76,7 @@ The baseline working rules set at project start are stated in
 | D-026 | 2026-12-23 | The first test checks that `rtosmsg.__version__` matches the version in `pyproject.toml`, read with `tomllib`. |
 | D-028 | 2026-12-23 | Tests are run with `scripts/run_tests.py`, which deletes `build/`, reinstalls the package and runs pytest. `build/` is deleted because setuptools reuses it and would keep installing modules removed from `src/`. |
 | D-058 | 2026-12-24 | Newly created executables are never started on the development machine, because the antivirus sandbox can cause a blue screen. Python tools are started with `python -m`. |
+| D-079 | 2026-12-31 | Python for Windows is never started from tools that run their commands in a sandbox, because on Windows 10 it can crash the machine (0x50 in `bindflt.sys`): this, not the antivirus, was the cause of the blue screens. If WSL does not start, the work stops. From a normal terminal `scripts/check.py` can be started by hand. Newly created executables are still not started in Windows. This replaces D-058. |
 
 ## Code quality
 

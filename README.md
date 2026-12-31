@@ -178,17 +178,27 @@ suitable, because its mock also defines the functions you write.
 
 What changes in each version is in the [changelog](CHANGELOG.md).
 
-Development uses Python 3.13. On Windows, from the root of the repository:
+The checks run on Linux. On Windows they run inside WSL, which needs Python 3.13 and 3.11
+with `venv`, `rsync`, Git, GCC and G++. From the root of the repository:
 
 ```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-.venv\Scripts\python scripts\check.py
+wsl -e bash scripts/check.sh
 ```
 
-The last command installs the package and runs the tests. If GCC or Clang is on the PATH,
-the generated code is also checked by the C compiler and, where there is one, by the C++
-compiler.
+The script copies the project to `~/rtosmsg`, in the Linux file system, and creates a
+virtual environment there for each version of Python. Then it runs the linter, the
+formatting check and the tests. It needs an internet connection.
+
+Elsewhere, with Python 3.11 or later and `venv`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python scripts/check.py
+```
+
+If GCC or Clang is on the PATH, the tests also check the generated code with the C compiler
+and, where there is one, with the C++ compiler.
 
 - [Workflow](docs/workflow.md): working rules of the project.
 - [Decisions](docs/decisions.md): log of the decisions taken and still open.

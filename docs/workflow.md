@@ -92,22 +92,32 @@ in [decisions.md](decisions.md).
 - `src/` layout: `src/rtosmsg/`, `tests/`, `docs/`, `pyproject.toml`. Tests run
   against the installed package.
 - The package is installed with `pip install .`, never in editable mode.
-- Run the tests with `.venv\Scripts\python scripts\run_tests.py`: it deletes `build/`,
-  reinstalls the package and runs pytest. Any argument is passed on to pytest.
+- `scripts/run_tests.py` runs the tests: it deletes `build/`, reinstalls the package and
+  runs pytest. It is started with the Python of a virtual environment, and any argument is
+  passed on to pytest.
 - Tests use pytest, a development-only dependency.
 - Development dependencies are listed in `requirements-dev.txt`, pinned to exact
   versions.
-- The virtual environment lives in `.venv`.
+- A virtual environment created by hand lives in `.venv`. Those of `scripts/check.sh` are
+  in WSL, in `~/rtosmsg/<version>/venv` (see [Code quality](#code-quality)).
 
 ## Code quality
 
 - Ruff is the linter, with its default rules, and the formatter, with lines up to 100
   characters.
-- Before every merge into `develop`, run `.venv\Scripts\python scripts\check.py`: it
-  runs the tests and never modifies the files.
-- Ruff runs only in CI, through the same script, because it is a native executable (see
-  [Windows](#windows)). The CI log shows the changes to make, which are applied by hand
-  through a new `feature/*` branch.
+- `scripts/check.py` runs the linter, the formatting check and the tests, and never
+  modifies the files. It is run before every merge into `develop`, inside WSL:
+
+  ```powershell
+  wsl -e bash scripts/check.sh
+  ```
+
+  `scripts/check.sh` runs it with Python 3.13 and 3.11 in parallel, each on its own copy of
+  the project in `~/rtosmsg/<version>/work`, in the Linux file system. The repository on
+  Windows is only read. The virtual environments are created again when
+  `requirements-dev.txt` or `pyproject.toml` changes.
+- Ruff runs in WSL and in CI, through the same script. It shows the changes to make, which
+  are applied by hand.
 - Every test run shows line and branch coverage and lists what was not executed. There
   is no minimum threshold.
 
@@ -130,12 +140,21 @@ in [decisions.md](decisions.md).
 
 ## Windows
 
-- `python` on the PATH opens the Microsoft Store alias: use the launcher
-  `py -3.13` instead.
-- Newly created executables are never started on the development machine: the sandbox of
-  the antivirus can cause a blue screen. This applies to the commands in `.venv\Scripts`
-  and to C programs just compiled. Use `.venv\Scripts\python -m <module>`. If a new
-  executable is really needed, ask the project owner first.
+- Python for Windows is never started from tools that run their commands in a sandbox: no
+  `python`, `py`, `pip`, `pytest` or commands in `.venv\Scripts`. On Windows 10 this can
+  crash the machine with the error 0x50 in `bindflt.sys`. The checks run inside WSL (see
+  [Code quality](#code-quality)).
+- If WSL does not start or stops answering, the work stops there: Python for Windows is not
+  a fallback.
+- From a normal terminal, outside those tools, `.venv\Scripts\python scripts\check.py` can
+  be started by hand: it runs the tests without Ruff. When the version of `pycframe` changes
+  in `pyproject.toml`, first run `.venv\Scripts\python -m pip uninstall -y pycframe`: `pip`
+  may otherwise keep the old one.
+- `python` on the PATH opens the Microsoft Store alias: use the launcher `py -3.13`
+  instead.
+- Newly created executables are never started in Windows, C programs just compiled
+  included: the generated C code runs in WSL or in CI. If a new executable is really needed,
+  ask the project owner first.
 
 ## Files
 
