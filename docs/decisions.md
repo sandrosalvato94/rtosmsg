@@ -28,6 +28,7 @@ The baseline working rules set at project start are stated in
 | D-044 | 2026-12-23 | The fundamental C types come from `pycframe`, a runtime dependency installed from GitHub and pinned to an exact commit. Its code is neither copied nor rewritten here; anything missing is evaluated in its own repository. |
 | D-045 | 2026-12-23 | Modules import the types directly from `pycframe.types`; `rtosmsg` does not re-export them. |
 | D-062 | 2026-12-25 | `README.md`, in English, presents the project to those who find it on GitHub: what it does, why to use it, quick start, then details, development and license. It does not describe features that do not exist yet. It is also the `readme` of `pyproject.toml`. This replaces D-029. |
+| D-076 | 2026-12-31 | The fundamental C types come from `pycframe`, a runtime dependency installed from GitHub at the tag of a release, starting from `v0.1.0`. A published tag of `pycframe` is never moved. Its code is neither copied nor rewritten here; anything missing is evaluated in its own repository. This replaces D-044. |
 
 ## Git
 
@@ -144,7 +145,7 @@ The baseline working rules set at project start are stated in
 | Minimum coverage threshold | To be considered when there is enough code to choose a meaningful value. |
 | Several protocols in a firmware | One header of structs for each functional area, so that software components do not see the types of all the messages (D-048). |
 | `rtosmsg` command | It can be added on top of `generate` (D-047). |
-| Publication on PyPI | PyPI does not accept packages with `git+https` dependencies: `pycframe` must be stable and published first (D-044, D-069). |
+| Publication on PyPI | PyPI does not accept packages with `git+https` dependencies: `pycframe` must be stable and published first (D-076, D-069). |
 | Test on real hardware | It needs a board. Until then `README.md` says that the code has not been tried on hardware. |
 | Test on an emulated Cortex-M | With QEMU, to check the ARM compiler and the interrupts without a board. |
 
